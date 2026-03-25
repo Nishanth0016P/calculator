@@ -1,0 +1,169 @@
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI, sans-serif;
+}
+
+body{
+
+height:100vh;
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
+
+}
+
+/* Calculator container */
+
+.calculator{
+
+background:#1f2937;
+
+padding:25px;
+
+border-radius:15px;
+
+box-shadow:0 15px 35px rgba(0,0,0,0.6);
+
+width:280px;
+
+}
+
+/* Display */
+
+#display{
+
+width:100%;
+
+height:60px;
+
+margin-bottom:15px;
+
+padding:10px;
+
+border:none;
+
+border-radius:8px;
+
+text-align:right;
+
+background:#111827;
+
+color:#ffffff;
+
+/* Default font size */
+font-size:26px;
+
+/* Important for long input */
+overflow-x:auto;
+white-space:nowrap;
+
+}
+
+/* Buttons grid */
+
+.buttons{
+
+display:grid;
+
+grid-template-columns:repeat(4,1fr);
+
+gap:10px;
+
+}
+
+/* Buttons */
+
+button{
+
+height:55px;
+
+font-size:20px;
+
+border:none;
+
+border-radius:10px;
+
+cursor:pointer;
+
+background:#374151;
+
+color:white;
+
+transition:all 0.2s ease;
+
+}
+
+/* Hover effect */
+
+button:hover{
+
+background:#4b5563;
+
+transform:scale(1.05);
+
+}
+
+/* Operators */
+
+.operator{
+
+background:#3b82f6;
+
+}
+
+.operator:hover{
+
+background:#2563eb;
+
+}
+
+/* Equal */
+
+#equals{
+
+background:#10b981;
+
+}
+
+#equals:hover{
+
+background:#059669;
+
+}
+
+/* Clear */
+
+#clear{
+
+grid-column:span 2;
+
+background:#ef4444;
+
+}
+
+#clear:hover{
+
+background:#dc2626;
+
+}
+
+/* Backspace */
+
+#backspace{
+
+grid-column:span 2;
+
+background:#f59e0b;
+
+}
+
+#backspace:hover{
+
+background:#d97706;
+
+}
