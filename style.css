@@ -17,8 +17,6 @@ background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
 
 }
 
-/* Calculator container */
-
 .calculator{
 
 background:#1f2937;
@@ -55,10 +53,8 @@ background:#111827;
 
 color:#ffffff;
 
-/* Default font size */
 font-size:26px;
 
-/* Important for long input */
 overflow-x:auto;
 white-space:nowrap;
 
@@ -98,7 +94,7 @@ transition:all 0.2s ease;
 
 }
 
-/* Hover effect */
+/* Hover */
 
 button:hover{
 
@@ -122,7 +118,7 @@ background:#2563eb;
 
 }
 
-/* Equal */
+/* Equals */
 
 #equals{
 
