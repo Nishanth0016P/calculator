@@ -1,7 +1,10 @@
 const display = document.getElementById("display");
-const buttons = document.querySelectorAll("button");
+const buttons = document.querySelectorAll(".buttons button");
+const historyList = document.getElementById("historyList");
+const clearHistoryBtn = document.getElementById("clearHistory");
 
 let currentInput = "";
+let history = [];
 
 // Button clicks
 buttons.forEach(button => {
@@ -15,24 +18,26 @@ buttons.forEach(button => {
 // Main logic
 function handleInput(value){
 
-    // Clear
     if(value === "C"){
         currentInput = "";
         updateDisplay();
         return;
     }
 
-    // Backspace
     if(value === "⌫"){
         currentInput = currentInput.slice(0, -1);
         updateDisplay();
         return;
     }
 
-    // Equals
     if(value === "="){
         try{
-            currentInput = eval(currentInput).toString();
+            let result = eval(currentInput).toString();
+
+            // Save to history
+            addToHistory(currentInput + " = " + result);
+
+            currentInput = result;
         }catch{
             currentInput = "";
             display.value = "Error";
@@ -42,7 +47,6 @@ function handleInput(value){
         return;
     }
 
-    // Normal input
     currentInput += value;
     updateDisplay();
 }
@@ -53,7 +57,6 @@ function updateDisplay(){
 
     display.value = currentInput;
 
-    // Dynamic font resizing
     if(currentInput.length > 12){
         display.style.fontSize = "18px";
     }
@@ -64,9 +67,37 @@ function updateDisplay(){
         display.style.fontSize = "26px";
     }
 
-    // Auto scroll
     display.scrollLeft = display.scrollWidth;
 }
+
+
+// Add to history
+function addToHistory(entry){
+
+    history.push(entry);
+
+    const li = document.createElement("li");
+
+    li.textContent = entry;
+
+    // Click to reuse
+    li.addEventListener("click", () => {
+        currentInput = entry.split("=")[0].trim();
+        updateDisplay();
+    });
+
+    historyList.appendChild(li);
+
+}
+
+
+// Clear history
+clearHistoryBtn.addEventListener("click", () => {
+
+    history = [];
+    historyList.innerHTML = "";
+
+});
 
 
 // Keyboard support
@@ -74,28 +105,23 @@ document.addEventListener("keydown", (event) => {
 
     const key = event.key;
 
-    // Numbers
     if(!isNaN(key)){
         handleInput(key);
     }
 
-    // Operators
     else if(["+","-","*","/","."].includes(key)){
         handleInput(key);
     }
 
-    // Enter
     else if(key === "Enter"){
         event.preventDefault();
         handleInput("=");
     }
 
-    // Backspace
     else if(key === "Backspace"){
         handleInput("⌫");
     }
 
-    // Escape
     else if(key === "Escape"){
         handleInput("C");
     }

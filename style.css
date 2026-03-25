@@ -6,160 +6,155 @@ font-family:Segoe UI, sans-serif;
 }
 
 body{
-
 height:100vh;
-
 display:flex;
 justify-content:center;
 align-items:center;
-
 background:linear-gradient(135deg,#0f2027,#203a43,#2c5364);
-
 }
 
+/* Layout wrapper */
+.main-container{
+display:flex;
+align-items:center;
+gap:40px;
+}
+
+/* Calculator (RESTORED) */
 .calculator{
-
 background:#1f2937;
-
 padding:25px;
-
 border-radius:15px;
-
 box-shadow:0 15px 35px rgba(0,0,0,0.6);
-
 width:280px;
-
 }
 
 /* Display */
-
 #display{
-
 width:100%;
-
 height:60px;
-
 margin-bottom:15px;
-
 padding:10px;
-
 border:none;
-
 border-radius:8px;
-
 text-align:right;
-
 background:#111827;
-
 color:#ffffff;
-
 font-size:26px;
-
 overflow-x:auto;
 white-space:nowrap;
-
 }
 
 /* Buttons grid */
-
 .buttons{
-
 display:grid;
-
 grid-template-columns:repeat(4,1fr);
-
 gap:10px;
-
 }
 
 /* Buttons */
-
 button{
-
 height:55px;
-
 font-size:20px;
-
 border:none;
-
 border-radius:10px;
-
 cursor:pointer;
-
 background:#374151;
-
 color:white;
-
 transition:all 0.2s ease;
-
 }
 
-/* Hover */
-
 button:hover{
-
 background:#4b5563;
-
 transform:scale(1.05);
-
 }
 
 /* Operators */
-
 .operator{
-
 background:#3b82f6;
-
 }
 
 .operator:hover{
-
 background:#2563eb;
-
 }
 
 /* Equals */
-
 #equals{
-
 background:#10b981;
-
 }
 
 #equals:hover{
-
 background:#059669;
-
 }
 
 /* Clear */
-
 #clear{
-
 grid-column:span 2;
-
 background:#ef4444;
-
 }
 
 #clear:hover{
-
 background:#dc2626;
-
 }
 
 /* Backspace */
-
 #backspace{
-
 grid-column:span 2;
-
 background:#f59e0b;
-
 }
 
 #backspace:hover{
-
 background:#d97706;
+}
 
+/* ✅ HISTORY PANEL (RIGHT SIDE) */
+.history{
+background:#111827;
+padding:20px;
+border-radius:12px;
+width:220px;
+max-height:400px;
+overflow-y:auto;
+color:white;
+box-shadow:0 10px 25px rgba(0,0,0,0.5);
+}
+
+/* Title */
+.history h2{
+margin-bottom:10px;
+font-size:18px;
+text-align:center;
+}
+
+/* List */
+#historyList{
+list-style:none;
+}
+
+/* Items */
+#historyList li{
+padding:8px;
+border-bottom:1px solid #374151;
+cursor:pointer;
+font-size:14px;
+}
+
+#historyList li:hover{
+background:#374151;
+}
+
+/* Clear button */
+#clearHistory{
+margin-top:10px;
+width:100%;
+padding:8px;
+border:none;
+border-radius:6px;
+background:#ef4444;
+color:white;
+cursor:pointer;
+}
+
+#clearHistory:hover{
+background:#dc2626;
 }
